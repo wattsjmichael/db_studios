@@ -1,59 +1,12 @@
-import React from "react";
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
-import { Link } from "react-router-dom";
-import kilnPreview from "../images/KilnTitle.png"; // use your actual images
-import sunderPreview from "../images/ProjSunderTitle.png";
-
-const Games = () => {
-  return (
-    <Container className="site-page px-3">
-      <Row className="text-center mb-5">
-        <Col>
-          <h1 className="display-4">🎮 Our Games</h1>
-          <p className="lead">Two bold visions. One indie mission.</p>
-        </Col>
-      </Row>
-
-      <Row className="g-4">
-        <Col md={6}>
-          <Card className="site-card h-100 shadow-lg">
-            <Card.Img variant="top" src={kilnPreview} alt="KILN preview" />
-            <Card.Body>
-              <Card.Title>KILN</Card.Title>
-              <Card.Text>
-                A claymation boomer shooter where you battle failed AI art experiments in a rogue lab.
-              </Card.Text>
-              <Link to="/KilnGDD">
-                <Button className="site-button-secondary">View GDD</Button>
-              </Link>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col md={6}>
-          <Card className="site-card h-100 shadow-lg">
-            <Card.Img variant="top" src={sunderPreview} alt="Project Sunder preview" />
-            <Card.Body>
-              <Card.Title>Project Sunder</Card.Title>
-              <Card.Text>
-                A story-driven Soulslike RPG that explores grief, memory, and descent into madness.
-              </Card.Text>
-              <Link to="/gdd/sunder">
-                <Button className="site-button-secondary">View GDD</Button>
-              </Link>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-
-      <Row className="mt-5 text-center">
-        <Col>
-          <p className="mt-4">More games coming soon. Stay tuned!</p>
-        </Col>
-      </Row>
-    </Container>
-  );
-};
-
-export default Games;
-
+import React from 'react';
+import { Link } from 'react-router-dom';
+import kilnPreview from '../images/KilnTitle.png';
+import sunderPreview from '../images/ProjSunderTitle.png';
+import { RedboxCard, HexboundCard } from '../components/ProjectCards';
+export default function Games() {
+  return <div className="container studio-list-page"><h1>Our games</h1><div className="studio-grid"><RedboxCard/><HexboundCard/></div>
+    <section className="studio-projects"><h2>Earlier concepts</h2><p className="studio-muted">Design projects from the studio's archive. Not announced releases.</p><div className="studio-grid">
+    {[['KILN',kilnPreview,'A claymation-inspired shooter set in a rogue lab.','/gdd/kiln'],['Project Sunder',sunderPreview,'A dark fantasy RPG exploring grief and memory.','/gdd/sunder']].map(([name,img,desc,path])=><article className="studio-project" key={name}><img className="archive-image" src={img} alt={name+' title artwork'} loading="lazy"/><div className="project-info"><h3>{name}</h3><p>{desc}</p><Link className="project-link" to={path}>View design document →</Link></div></article>)}
+    </div></section>
+  </div>;
+}
