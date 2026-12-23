@@ -1,30 +1,5 @@
-// src/pages/About.jsx
 import React from 'react';
-import './About.css';
-import { Container, Row, Col } from 'react-bootstrap';
-
+import { Link } from 'react-router-dom';
 export default function About() {
-  return (
-    <div className="about-section">
-      <Container>
-        <Row className="justify-content-center">
-          <Col md={8}>
-            <h2>About DadBod Studios</h2>
-            <p>
-              At DadBod Studios, we believe in building games that feel good. 
-              We're indie devs with a passion for tight gameplay, bold style, 
-              and supporting creative voices in the game industry.
-            </p>
-            <p>
-              Whether it's our own claymation-inspired FPS or helping other devs 
-              publish their dream project, we show up, press start, and get to work.
-            </p>
-            <p>
-              Built in the lentless curiosity.
-            </p>
-          </Col>
-        </Row>
-      </Container>
-    </div>
-  );
+  return <div className="container studio-list-page studio-about"><p className="studio-eyebrow">About the studio</p><h1>Small team.<br/>Big curiosity.</h1><p>Dadbod Studios is an independent game studio creating games with satisfying combat, meaningful progression and a reason to come back for another run.</p><p>From browser-based action RPGs to Meta Horizon experiments, we build, playtest and learn in public.</p><Link className="studio-button" to="/contact">Get in touch</Link></div>;
 }

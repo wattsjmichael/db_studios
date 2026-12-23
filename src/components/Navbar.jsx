@@ -1,55 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-
-function Navbar() {
-  return (
-    <nav className="navbar navbar-expand-lg navbar-dark site-nav px-4">
-      <div className="container-fluid">
-        <Link className="navbar-brand fw-bold" to="/">PROJECT <span className="text-danger">REDBOX</span></Link>
-        
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link" href="/#demo">Play Demo</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/#screenshots">Screenshots</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/#devlogs">Devlogs</a>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/worlds">Horizon Worlds</Link> {/* ✅ New */}
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/games">Games</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/minigrants">Minigrants</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/about">About</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/contact">Contact</Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  );
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  return <nav className="studio-nav site-nav"><div className="container studio-nav-inner">
+    <Link to="/" className="studio-brand" onClick={()=>setOpen(false)}><span className="brand-icon">DB</span><span>DADBOD<strong> STUDIOS</strong></span></Link>
+    <button className="studio-menu" aria-expanded={open} aria-controls="studio-navigation" onClick={()=>setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
+    <div id="studio-navigation" className={'studio-nav-links'+(open?' is-open':'')}>
+      {[['/games','Games'],['/worlds','Horizon Worlds'],['/about','About'],['/contact','Contact']].map(([path,label])=><NavLink to={path} key={path} onClick={()=>setOpen(false)}>{label}</NavLink>)}
+      <Link to="/redbox#demo" className="studio-button nav-play" onClick={()=>setOpen(false)}>Play Redbox</Link>
+    </div>
+  </div></nav>;
 }
-
-export default Navbar;
